@@ -24,15 +24,24 @@ Update this table in the PR that moves a row. **You** means the user.
 | 3 | `1-request-logs`: CloudFront access logs to S3, kept 90 days | **merged** and deployed 2026-11-09; deployed and smoke-tested from the branch before the merge | — |
 | 4 | `1-aasa-browser-marker`: the AASA's `/s/*` becomes exactly `/s/`, leaving out the marker `/s/web` | **merged** 2026-11-12; deployed 2026-11-11 from the branch and smoke-tested before the merge | — |
 | 5 | `1-privacy-notice`: the request logs stop recording IP addresses, and a privacy notice at `/privacy`; pulled forward from Phase D | **merged**; deployed 2026-11-27 from the branch and smoke-tested before the merge | — |
+| — | `harpguru`'s step 7, the app's side of the links: the share sheet, `associatedDomains`, the intent filter on exactly `/s/`, the link picker, and links to `/privacy` | **merged** 2026-11-29 as `harpguru` #186, released as v18.6.0 to open testing; device-tested on both platforms before the merge: deep links work end to end | — |
 
-**Next up, as of 2026-11-27:** every step of this plan is done, #5's privacy notice included.
-Phase B's remaining work is `harpguru`'s step 7, the app changes: the share button,
-`associatedDomains` and the Android intent filter matching `/s/` exactly, and the link picker. #4 is live, and Apple's CDN
-has carried it since 2026-11-12 at the latest, so nothing here holds up its device test.
+**Phase B is complete, 2026-11-29.** Every step of this plan is done, and `harpguru`'s step 7
+merged the same day: a `/s/` link opens the app on both platforms, and `/s/web` stays in the
+browser. The merge's three workflows all ran green: the release, which tagged v18.6.0 and
+queued its builds; Beta App Review's submission for the iOS build; and the widget's redeploy,
+whose live bundle carries the privacy link. The findings' "Where Phase B stands", item 4, has
+the runs. Promoting v18.6.0 to the stores' production tracks is the user's step, outside this
+repo.
 
-**The learning material was refreshed for #4 and the first deploy** on `1-learning-first-deploy`,
-2026-11-12. Refresh it again at Phase B's close, after step 7's release, when deep links work
-end to end.
+**Next up:** the roadmap's "After Phase B: the order, settled 2026-11-29". Its first four items
+are `harpguru`'s or the user's. The next work here is its item 5, and it is **undecided**:
+Phase D's log-counting half, Glue and Athena over the request logs and a monthly report, before
+Phase C, or Phase C first. Ask the user which; a plan file for it, `docs/plans/phase-<x>.md`,
+follows the answer.
+
+**The learning material was refreshed for Phase B's close** on `1-phase-b-close`, 2026-11-29.
+The app's side of the links is taught by `harpguru`'s own tutor, in its `docs/learning/`.
 
 ## The work in `harpguru`, for reference
 

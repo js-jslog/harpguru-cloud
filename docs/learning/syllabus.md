@@ -1,6 +1,6 @@
 # Syllabus
 
-**As of 2026-11-27.** Covers all of Phase A, steps 0–8, and Phase B's steps 1 to 5. Phase A
+**As of 2026-11-29.** Covers all of Phase A, steps 0–8, and Phase B's steps 1 to 5. Phase A
 is the SSO login, the CDK app skeleton, the $10 budget, and the workload account with its OU and
 guardrails, including step 3a, which switches SCPs on through a custom resource, and step 3b,
 which imported the console-made permission set into a stack and listed everything CDK doesn't
@@ -60,13 +60,21 @@ exactly `/s/`, so the app's open-in-browser link, `/s/web`, stays in the browser
 copy of the file had caught up by 2026-11-12. Step 5, `1-privacy-notice`, pulled forward from
 Phase D, is **merged and deployed**, deployed from its branch on 2026-11-27: the request logs stop recording viewers' IP
 addresses, and harpguru.com has a privacy notice at `/privacy`. That completes this repo's Phase B
-plan. The app
-doesn't claim any links yet: its side is Phase B's step 7, in the `harpguru` repo, not built.
-The status table in `docs/plans/phase-b.md` says the same.
+plan.
 
-**Priority now: topic 30**, the links that open the app and the one that mustn't; it is the
-newest must-own topic. Then topic 28, GitHub's way in, now that it has been used for real, and
-topic 29, the request logs, now that they hold real visits.
+**Phase B is complete, 2026-11-29.** The app's side of the links, Phase B's step 7, was built
+in the `harpguru` repo and merged there on 2026-11-29, after a device test on both platforms
+the same day: a `/s/` link opens the app, which asks where the setup goes, and `/s/web` stays
+in the browser. The merge released v18.6.0 to open testing, not yet to the stores' production
+tracks, and redeployed the widget. So the AASA file and `assetlinks.json` that step 4 and Phase
+A's step 8 put on harpguru.com are now used by a real app. The app's own side, its config,
+code and signing, is taught by `harpguru`'s own tutor, not this one. The status table in
+`docs/plans/phase-b.md` says the same. What comes next isn't decided: see its "Next up".
+
+**Priority now: topic 30**, the links that open the app and the one that mustn't, now that a
+real app depends on them and the device test showed them working. Then topic 29, the request
+logs, since the app's share button now sends people to `/s/` and `/s/web`, and the next phase
+may well be counting them. Then topic 28, GitHub's way in.
 
 Each topic gives its tier and why, what I should be able to answer, and its sources. The
 sources hold the facts; this file deliberately does not restate them. Sources are named by
@@ -520,13 +528,14 @@ records are in the zone but in no template, and who wrote them; where a
 
 ### 30. Links that open the app, and the one that mustn't
 
-- **Covers:** Phase B's step 4, `1-aasa-browser-marker`: the `/s/` setup links the app will
-  claim, through the AASA file for iPhones and the app's own intent filter for Android; the
+- **Covers:** Phase B's step 4, `1-aasa-browser-marker`: the `/s/` setup links the app
+  claims, through the AASA file for iPhones and the app's own intent filter for Android; the
   open-in-browser marker `/s/web`, and why it is a path; the AASA's component becoming the exact
   path `/s/`; why it shipped before the app; how iPhones get the file, through Apple's CDN
   rather than from harpguru.com; and `assetlinks.json`'s fingerprint, which Android's check
-  relies on. Numbered 30 because topics are numbered as they are added; it belongs with the
-  must-own topics.
+  relies on. And, from Phase B's close on 2026-11-29, what the device test of the app's side
+  showed about these files. Numbered 30 because topics are numbered as they are added; it
+  belongs with the must-own topics.
 - **Why must own:** whether a link opens the app or the browser is decided entirely by these
   files, and the marker's form was a decision forced by a platform limit that isn't obvious.
   A wrong pattern would send people round in a loop, from the app's "open in the browser" back
@@ -538,13 +547,17 @@ records are in the zone but in no template, and who wrote them; where a
   why CloudFront needed no new behaviour for `/s/web`; why it was safe to ship before the app;
   where an iPhone actually reads the file from, how long that copy is kept, and what that meant
   for testing; how the deploy was checked, and what the new smoke check compares; what happens
-  to a hand-typed `/s?…`; why the fingerprint must be the Play app signing key's, and how it was
-  confirmed that Google reads it; what is still missing before any link opens the app.
+  to a hand-typed `/s?…`, and why an iPhone and an Android phone differ there; why the
+  fingerprint must be the Play app signing key's, and how it was confirmed that Google reads it;
+  what the device test on 2026-11-29 checked, and why its links were tapped rather than typed
+  into a browser; what the app does with a `/s/web` link it is handed, and why that matters to
+  the loop above; and what a copied `/s/web` address does, which is still open.
 - **Sources:** `docs/plans/phase-b.md` "Status", "The work in `harpguru`, for reference" and
   "Steps" (item 4, and the last item under the paragraph "The first deploy, 2026-11-11");
   `roadmap-planning/aws-pathway-findings.md` "Phase B: the open-in-browser marker, decided
   2026-11-09 (unblocks harpguru-cloud #4)" and "Phase B: the widget built, and checked under the
-  live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", items 3 and 4);
+  live CSP, 2026-11-09" (its paragraph "Where Phase B stands, 2026-11-11", items 3 and 4, and
+  the paragraph after item 4 that starts "Also open: **a copied `/s/web` address");
   `infra/test/site-stack.test.ts`; `infra/scripts/smoke-site.sh`; `docs/plans/phase-a.md`
   "Steps" (item 8).
 
@@ -788,11 +801,10 @@ These are worth your time if they interest you. Skipping them leaves no gap.
 
 ## Not yet built, so not for study
 
-- The CloudWatch alarm that would catch the canary failing on the AWS side; the app's side of
-  the links, its associated domains, intent filters, share button and link picker, which is
-  Phase B's step 7 in the `harpguru` repo; and everything in phases C–F, including Phase D's
-  counting of the request logs. The widget's own code and its deploy workflow are built and
-  live, but they are in the `harpguru` repo, which isn't a source: learn them by what they did
-  here, as the plan and findings record it. Some of these
+- The CloudWatch alarm that would catch the canary failing on the AWS side; and everything in
+  phases C–F, including Phase D's counting of the request logs. Which of Phase D's first half
+  and Phase C comes next isn't decided. The widget, its deploy workflow and the app's side of
+  the links are built and live, but they are in the `harpguru` repo, which has its own tutor:
+  here, learn them by what they did on harpguru.com, as the plan and findings record it. Some of these
   already have concept entries, written ahead of the work; read them as reading ahead, and do
   not test me on them.
