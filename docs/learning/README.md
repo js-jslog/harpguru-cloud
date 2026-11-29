@@ -3,7 +3,7 @@
 *For humans:* this file is the tutor's entry point. Start a session by sending the tutor its
 raw URL, with this file's current cache stamp, and "Please read this and follow its
 instructions":
-`https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/learning/README.md?v=2026-11-27T2209Z`.
+`https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/learning/README.md?v=2026-11-29T2228Z`.
 The tutor replies with a block of links. Paste it back as your next message, unchanged, and
 repeat until it says the last batch is in; then the session starts.
 
@@ -15,8 +15,9 @@ without it, and got copies from before 2026-10-22 for every file it had seen bef
 tutor fetches nothing but this page, and hands the links back for you to paste, in batches of
 25, the most its tool fetches in one turn. The stamp changes whenever a listed file does, and
 the opening message must use the current one, because this README is cached too. **Only send
-the opening message once the PR is merged.** The URLs point at `master`, so a fetch before the
-merge would cache the old content under the new stamp.
+the opening message once the PR is merged**, and any `harpguru` PR it depends on too. The
+URLs point at `master`, so a fetch before the merge would cache the old content under the new
+stamp.
 
 Everything below is addressed to the tutor.
 
@@ -46,67 +47,67 @@ the most your tool fetches in one turn.
 ### Batch 1 of 3
 
 ```
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/learning/syllabus.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/plans/phase-a.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/plans/phase-b.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/aws-concepts.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/outside-cdk.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/aws-conventions.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/aws-pathway-findings.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/roadmap.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/budget-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/policy-types-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/guardrails-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/accounts-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/identity-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/dns-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/mail-canary-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/trail-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/config-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/guardduty-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/certificate-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/site-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/functions/viewer-request.js?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/partners.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/github-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/request-logs-stack.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/bin/harpguru.ts?v=2026-11-27T2209Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/learning/syllabus.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/plans/phase-a.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/plans/phase-b.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/aws-concepts.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/outside-cdk.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/aws-conventions.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/aws-pathway-findings.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru/master/roadmap-planning/roadmap.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/budget-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/policy-types-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/guardrails-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/accounts-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/identity-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/dns-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/mail-canary-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/trail-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/config-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/guardduty-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/certificate-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/site-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/functions/viewer-request.js?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/partners.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/github-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/request-logs-stack.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/bin/harpguru.ts?v=2026-11-29T2228Z
 ```
 
 ### Batch 2 of 3
 
 ```
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/config.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/tags.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/accounts-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/guardrails-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/policy-types-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/identity-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/dns-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/mail-canary-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/trail-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/config-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/guardduty-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/certificate-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/site-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/github-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/request-logs-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/app.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/budget-stack.test.ts?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/identity-center-values.sh?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/identity-import-mapping.sh?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-site.sh?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-pages.sh?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-deploy-role.sh?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-request-logs.sh?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/README.md?v=2026-11-27T2209Z
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/orientation.md?v=2026-11-27T2209Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/config.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/lib/tags.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/accounts-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/guardrails-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/policy-types-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/identity-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/dns-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/mail-canary-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/trail-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/config-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/guardduty-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/certificate-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/site-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/github-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/request-logs-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/app.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/test/budget-stack.test.ts?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/identity-center-values.sh?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/identity-import-mapping.sh?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-site.sh?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-pages.sh?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-deploy-role.sh?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/scripts/smoke-request-logs.sh?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/infra/README.md?v=2026-11-29T2228Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/docs/orientation.md?v=2026-11-29T2228Z
 ```
 
 ### Batch 3 of 3
 
 ```
-https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/CLAUDE.md?v=2026-11-27T2209Z
+https://raw.githubusercontent.com/js-jslog/harpguru-cloud/master/CLAUDE.md?v=2026-11-29T2228Z
 ```
 
 ## The 51 sources
@@ -121,6 +122,7 @@ links; the links are in the batches.
 - `docs/plans/phase-b.md`: The Phase B plan: its status table, what the `harpguru` side has to
   do, its steps and its dated decisions, and what the widget's first deploy showed. Steps 1 to 5
   are merged and deployed, and step 2a, made in GitHub, is done: this repo's part of Phase B is complete.
+  `harpguru`'s step 7, the app's side, merged on 2026-11-29, which closed the phase.
 - `docs/aws-concepts.md`: My study companion: one entry per AWS concept, each with what it is,
   how it is used here, one sentence to say in an interview, and a command to see it.
 - `docs/outside-cdk.md`: Everything in the accounts that no stack manages, why, and a log of
@@ -135,7 +137,8 @@ links; the links are in the batches.
   1's and step 2's deploys showed, and step 3's request logs, before and after their deploy;
   the open-in-browser marker and the URL format; and where Phase B stands, with what the
   widget's first deploy and step 4 showed, from 2026-11-11; and step 5's privacy notice and the
-  IP addresses cut from the logs, 2026-11-27.
+  IP addresses cut from the logs, 2026-11-27; and, as item 4 of "Where Phase B stands", step 7's
+  build, device test and merge, 2026-11-29.
 - `roadmap-planning/roadmap.md` (in `harpguru`): The decisions, sequence and scope. Its
   decisions section matters more than its phase list. Phase B's product design, settled
   2026-11-07, is in its locked decisions and "Settled since writing".
@@ -168,10 +171,10 @@ links; the links are in the batches.
   records, and, from Phase B's step 1, the widget pages' bucket and their four paths, and from
   step 3, the request logs' bucket and its policy. Deployed 2026-11-06; step 1 deployed
   2026-11-07; step 3 on 2026-11-09; step 4's change to the AASA file, which it uploads, on
-  2026-11-11.
+  2026-11-11; step 5's privacy notice, `/privacy`, on 2026-11-27.
 - `infra/lib/functions/viewer-request.js`: The CloudFront Function, on every path: it sends
   `www` to the apex and maps the widget's paths to their pages. It was `www-redirect.js`, the
-  redirect alone, until Phase B's step 1. Deployed with `HarpguruSite`.
+  redirect alone, until Phase B's step 1; step 5 added `/privacy`. Deployed with `HarpguruSite`.
 - `infra/lib/partners.ts`: The sites allowed to frame the widget's embeds. Empty for now.
 - `infra/lib/github-stack.ts`: `HarpguruGitHub`: GitHub's OIDC identity provider and the role
   `harpguru`'s deploy workflow assumes, with no access keys. Phase B's step 2, deployed
@@ -219,7 +222,7 @@ links; the links are in the batches.
 - `infra/scripts/identity-import-mapping.sh`: Prints the identifiers `cdk import` needed to
   adopt the console-made resources.
 - `infra/scripts/smoke-site.sh`: Checks the live site from outside: the `.well-known` files,
-  including that the AASA file served is the repo's, the headers and the redirects.
+  including that the AASA file served is the repo's, the headers, the redirects and `/privacy`.
 - `infra/scripts/smoke-pages.sh`: Checks the widget's paths with placeholder pages it uploads
   and removes, and with `--pause`, holds them up for the framing check in a browser.
 - `infra/scripts/smoke-deploy-role.sh`: Checks the deploy role, read-only: reads its provider
@@ -292,7 +295,7 @@ probably said. Also collect these as you go and list them at the end of the sess
 
 1. **Once the last batch is in, check freshness before anything else.** This page reached you
    fresh, because its link was in my message, so it is the reference: the syllabus you fetched
-   should say **"As of 2026-11-27"**. If it says anything else, every copy may be stale: tell
+   should say **"As of 2026-11-29"**. If it says anything else, every copy may be stale: tell
    me so before relying on any of them. Then read the status tables in
    `docs/plans/phase-a.md` and `docs/plans/phase-b.md`. If a status table
    shows a numbered step merged or deployed that the syllabus does not cover (rows marked "—"
@@ -333,7 +336,7 @@ let me skate past a must-own topic because I find it dull.
   is not for you. Expand an acronym in passing the first time you use it, if I may not know it.
 
 - **Teach only what is built.** The material covers what exists on `master`. Later phases
-  appear in the roadmap, Phase B's later steps in its plan, and some concept entries were
+  appear in the roadmap, and some concept entries were
   written ahead of the work; mention where a concept is heading, but do not drill me on
   infrastructure that does not exist. Phase B's product decisions are the exception: they are
   settled, and they are why step 1 is built as it is.
