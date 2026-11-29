@@ -1084,7 +1084,8 @@ Control](#origin-access-control-oac). Phase B's step 3 adds a bucket for the sit
 logs, which uses both conditions, as the CloudWatch Logs guide's statements do:
 `aws:SourceAccount`, so only deliveries for this account may write, and `aws:SourceArn`, so only
 its one delivery source may, not another delivery made in the same account. Its lifecycle rule
-deletes each file after 90 days, because the logs hold IP addresses; see [CloudFront standard
+deletes each file after 90 days, chosen when the logs held IP addresses, which they have not
+since 2026-11-27; see [CloudFront standard
 logs](#cloudfront-standard-logs-and-vended-log-delivery). *(PRs `1-org-trail`, `1-site`,
 `1-request-logs`)*
 
