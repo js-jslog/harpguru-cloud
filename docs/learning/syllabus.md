@@ -380,7 +380,7 @@ records are in the zone but in no template, and who wrote them; where a
   that only one CloudFront distribution can read, through OAC; the distribution for the apex
   and `www`, with step 7's certificate; the security headers; the `www` redirect; the landing
   page; and `apple-app-site-association` and `assetlinks.json`, which let the apps claim
-  harpguru.com links, as the app has since v18.6.0, at Phase B's close.
+  harpguru.com links, as v18.6.0 has in open testing since Phase B's close.
 - **Why must own:** it is Phase A's deliverable and the base Phase B builds on, and its
   decisions are security properties I should defend unprompted: why nothing reaches the
   bucket but CloudFront, why the app-link files can be trusted though everything in them is

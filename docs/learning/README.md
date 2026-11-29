@@ -15,8 +15,9 @@ without it, and got copies from before 2026-10-22 for every file it had seen bef
 tutor fetches nothing but this page, and hands the links back for you to paste, in batches of
 25, the most its tool fetches in one turn. The stamp changes whenever a listed file does, and
 the opening message must use the current one, because this README is cached too. **Only send
-the opening message once the PR is merged**, and any `harpguru` PR it depends on too. The URLs point at `master`, so a fetch before the
-merge would cache the old content under the new stamp.
+the opening message once the PR is merged**, and any `harpguru` PR it depends on too. The
+URLs point at `master`, so a fetch before the merge would cache the old content under the new
+stamp.
 
 Everything below is addressed to the tutor.
 
