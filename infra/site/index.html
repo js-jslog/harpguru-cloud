@@ -15,28 +15,52 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <main>
-      <img src="/icon.png" alt="" width="128" height="128" />
-      <h1>Harp Guru</h1>
-      <p>
-        A harmonica learning tool. See which note and scale degree each hole
-        gives you, in any key, position, tuning and scale, then test yourself in
-        quiz mode.
-      </p>
-      <ul class="stores">
-        <li>
-          <a href="https://apps.apple.com/app/id1552752923">App Store</a>
-        </li>
-        <li>
-          <a
-            href="https://play.google.com/store/apps/details?id=com.jslog.harpguru"
-            >Google Play</a
+    <main class="home">
+      <div class="intro">
+        <img src="/icon.png" alt="" width="128" height="128" />
+        <h1>Harp Guru</h1>
+        <p>
+          A harmonica learning tool. See which note and scale degree each hole
+          gives you, in any key, position, tuning and scale, then test yourself
+          in quiz mode.
+        </p>
+        <ul class="stores">
+          <li>
+            <a href="https://apps.apple.com/app/id1552752923">App Store</a>
+          </li>
+          <li>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.jslog.harpguru"
+              >Google Play</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- The tuning library is harpguru's widget, served under /t/. Each page's
+           drawer links to every other, so one link reaches them all. -->
+      <div class="cards">
+        <section class="card" aria-labelledby="library">
+          <p class="eyebrow">Free · in your browser · no app needed</p>
+          <h2 id="library">The Harp Guru tuning library</h2>
+          <p>
+            Harmonica tunings laid out hole by hole: every note and scale
+            degree, in the positions each harp is built for.
+          </p>
+          <a class="button outline" href="/t/major-diatonic"
+            >Open the library</a
           >
-        </li>
-      </ul>
-      <p>
-        <a href="https://www.youtube.com/@harpguru7909">Harp Guru on YouTube</a>
-      </p>
+        </section>
+        <section class="card" aria-labelledby="videos">
+          <p class="eyebrow">Videos</p>
+          <h2 id="videos">Harp Guru on YouTube</h2>
+          <p>Detailed instructions, explorations &amp; revelations</p>
+          <a class="button youtube" href="https://www.youtube.com/@harpguru7909"
+            >Watch on YouTube</a
+          >
+        </section>
+      </div>
+
       <p class="small"><a href="/privacy">Privacy</a></p>
     </main>
   </body>

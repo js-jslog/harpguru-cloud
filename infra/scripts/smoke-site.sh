@@ -50,6 +50,16 @@ IFS='|' read -r status _ _ <<<"$(probe "https://$HOST/no-such-page")"
 [[ "$status" == 404 ]] && pass "a missing page: 404" || fail "a missing page: status $status"
 IFS='|' read -r status type _ <<<"$(probe "https://$HOST/privacy")"
 [[ "$status" == 200 && "$type" == text/html* ]] && pass "/privacy: 200, $type" || fail "/privacy: status $status, '$type'"
+# The landing page links into the tuning library, which harpguru deploys, so
+# a slug renamed there would leave the link dead here.
+library=$(curl -sS --max-time 15 "https://$HOST/" | grep -o 'href="/t/[^"]*"' | head -1 | cut -d'"' -f2)
+if [[ -n "$library" ]]; then
+  IFS='|' read -r status type _ <<<"$(probe "https://$HOST$library")"
+  [[ "$status" == 200 && "$type" == text/html* ]] && pass "/ links to the tuning library: $library, 200" \
+    || fail "/ links to $library, which gives status $status, '$type'"
+else
+  fail "/ has no link to the tuning library"
+fi
 headers=$(curl -sS -I --max-time 15 "https://$HOST/")
 grep -qi '^strict-transport-security:' <<<"$headers" && pass "HSTS header present" || fail "no HSTS header"
 grep -qi '^content-security-policy:' <<<"$headers" && pass "CSP header present" || fail "no CSP header"

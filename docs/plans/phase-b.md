@@ -25,6 +25,7 @@ Update this table in the PR that moves a row. **You** means the user.
 | 4 | `1-aasa-browser-marker`: the AASA's `/s/*` becomes exactly `/s/`, leaving out the marker `/s/web` | **merged** 2026-11-12; deployed 2026-11-11 from the branch and smoke-tested before the merge | — |
 | 5 | `1-privacy-notice`: the request logs stop recording IP addresses, and a privacy notice at `/privacy`; pulled forward from Phase D | **merged**; deployed 2026-11-27 from the branch and smoke-tested before the merge | — |
 | — | `harpguru`'s step 7, the app's side of the links: the share sheet, `associatedDomains`, the intent filter on exactly `/s/`, the link picker, and links to `/privacy` | **merged** 2026-11-29 as `harpguru` #186, released as v18.6.0 to open testing; device-tested on both platforms before the merge: deep links work end to end | — |
+| 6 | `1-homepage-tuning-link`, after the phase: the landing page links to the tuning library at `/t/major-diatonic`, and gains a card each for the library and the YouTube channel, side by side from 48rem wide. `smoke-site.sh` follows the link | **branch pushed** 2026-12-26 | **you**: `cdk diff` and `cdk deploy HarpguruSite` from the branch, then `scripts/smoke-site.sh` |
 
 **Phase B is complete, 2026-11-29.** Every step of this plan is done, and `harpguru`'s step 7
 merged the same day: a `/s/` link opens the app on both platforms, and `/s/web` stays in the
@@ -39,6 +40,15 @@ are `harpguru`'s or the user's. The next work here is its item 5, and it is **un
 Phase D's log-counting half, Glue and Athena over the request logs and a monthly report, before
 Phase C, or Phase C first. Ask the user which; a plan file for it, `docs/plans/phase-<x>.md`,
 follows the answer.
+
+**Step 6 came after the phase closed**, 2026-12-26, because the site counts as live now that
+the app's redesign has been built (`harpguru` #202). The landing page is the one page meant for
+people who have never heard of the app. Until this step it had no link into the tuning library,
+and with no sitemap, a crawler could reach the library only from outside links. The design was
+chosen with the user on a design board. The library is presented as a free product that also
+works as a demo, with no tuning count that would go stale. One link is enough, because each
+tuning page's drawer links to all the others. A `/t/` index page was considered and turned
+down, so `/t/` still returns 404.
 
 **The learning material was refreshed for Phase B's close** on `1-phase-b-close`, 2026-11-29.
 The app's side of the links is taught by `harpguru`'s own tutor, in its `docs/learning/`.
