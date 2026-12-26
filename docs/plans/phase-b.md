@@ -25,7 +25,7 @@ Update this table in the PR that moves a row. **You** means the user.
 | 4 | `1-aasa-browser-marker`: the AASA's `/s/*` becomes exactly `/s/`, leaving out the marker `/s/web` | **merged** 2026-11-12; deployed 2026-11-11 from the branch and smoke-tested before the merge | — |
 | 5 | `1-privacy-notice`: the request logs stop recording IP addresses, and a privacy notice at `/privacy`; pulled forward from Phase D | **merged**; deployed 2026-11-27 from the branch and smoke-tested before the merge | — |
 | — | `harpguru`'s step 7, the app's side of the links: the share sheet, `associatedDomains`, the intent filter on exactly `/s/`, the link picker, and links to `/privacy` | **merged** 2026-11-29 as `harpguru` #186, released as v18.6.0 to open testing; device-tested on both platforms before the merge: deep links work end to end | — |
-| 6 | `1-homepage-tuning-link`, after the phase: the landing page links to the tuning library at `/t/major-diatonic`, and gains a card each for the library and the YouTube channel, side by side from 48rem wide. `smoke-site.sh` follows the link | **branch pushed** 2026-12-26 | **you**: `cdk diff` and `cdk deploy HarpguruSite` from the branch, then `scripts/smoke-site.sh` |
+| 6 | `1-homepage-tuning-link`, after the phase: the landing page links to the tuning library at `/t/major-diatonic`, and gains a card each for the library and the YouTube channel, side by side from 48rem wide. `smoke-site.sh` follows the link | **deployed** 2026-12-26 from the branch, 44 seconds of stack time, and smoke-tested before the merge | — |
 
 **Phase B is complete, 2026-11-29.** Every step of this plan is done, and `harpguru`'s step 7
 merged the same day: a `/s/` link opens the app on both platforms, and `/s/web` stays in the
@@ -49,6 +49,13 @@ chosen with the user on a design board. The library is presented as a free produ
 works as a demo, with no tuning count that would go stale. One link is enough, because each
 tuning page's drawer links to all the others. A `/t/` index page was considered and turned
 down, so `/t/` still returns 404.
+
+**What step 6's diff showed:** both BucketDeployments, `Files` and `AppleAppSiteAssociation`,
+got a new source zip and were marked "may be replaced". They read the same zip of
+`infra/site/`, so a change to any file there gives both a new hash. The second deployment then
+uploads only the AASA. Replacing them only reruns the upload, and CDK keeps the files on delete.
+After the deploy, `smoke-site.sh` passed every check, including "the AASA served is this repo's"
+and the new library link.
 
 **The learning material was refreshed for Phase B's close** on `1-phase-b-close`, 2026-11-29.
 The app's side of the links is taught by `harpguru`'s own tutor, in its `docs/learning/`.
