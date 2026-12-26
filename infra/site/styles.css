@@ -4,12 +4,18 @@
   --text: #1c1c1c;
   --accent: #e8962a;
   --accent-text: #1c1c1c;
+  --card: #fbf1fa;
+  /* Darker than YouTube's #ff0000, which gives white text only 4:1. This is
+     5.9:1, over the 4.5:1 that text of this size needs. */
+  --youtube: #cc0000;
+  --youtube-text: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #2a1f2a;
     --text: #f3e6f2;
+    --card: #3a2b3a;
   }
 }
 
@@ -77,6 +83,89 @@ a {
 
 .small {
   font-size: 0.875rem;
+}
+
+/* The landing page: the app's introduction, then a card each for the tuning
+   library and the videos, stacked on a phone and side by side on a desktop. */
+.home {
+  width: 100%;
+  max-width: 55rem;
+}
+
+.intro {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 2px solid var(--text);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0;
+}
+
+/* Pushes the button to the card's foot, so two cards' buttons line up. */
+.card p:not(.eyebrow) {
+  flex-grow: 1;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button.outline {
+  border: 2px solid var(--text);
+}
+
+.button.youtube {
+  border: 2px solid var(--youtube);
+  background: var(--youtube);
+  color: var(--youtube-text);
+}
+
+.button:focus-visible,
+.button:hover {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
 }
 
 /* A page of text, such as the privacy notice: read left to right, not centred. */
