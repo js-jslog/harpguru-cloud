@@ -26,6 +26,7 @@ Update this table in the PR that moves a row. **You** means the user.
 | 5 | `1-privacy-notice`: the request logs stop recording IP addresses, and a privacy notice at `/privacy`; pulled forward from Phase D | **merged**; deployed 2026-11-27 from the branch and smoke-tested before the merge | — |
 | — | `harpguru`'s step 7, the app's side of the links: the share sheet, `associatedDomains`, the intent filter on exactly `/s/`, the link picker, and links to `/privacy` | **merged** 2026-11-29 as `harpguru` #186, released as v18.6.0 to open testing; device-tested on both platforms before the merge: deep links work end to end | — |
 | 6 | `1-homepage-tuning-link`, after the phase: the landing page links to the tuning library at `/t/major-diatonic`, and gains a card each for the library and the YouTube channel, side by side from 48rem wide. `smoke-site.sh` follows the link | **deployed** 2026-12-26 from the branch, 44 seconds of stack time, and smoke-tested before the merge | — |
+| 7 | `1-traffic-script`, after the phase: `infra/scripts/traffic.py`, which counts page views per day or hour from the request logs, until Phase D's Athena table exists. Written to track the user's Reddit post of 2026-12-26 | **branch pushed** 2026-12-26 | — |
 
 **Phase B is complete, 2026-11-29.** Every step of this plan is done, and `harpguru`'s step 7
 merged the same day: a `/s/` link opens the app on both platforms, and `/s/web` stays in the
@@ -56,6 +57,14 @@ got a new source zip and were marked "may be replaced". They read the same zip o
 uploads only the AASA. Replacing them only reruns the upload, and CDK keeps the files on delete.
 After the deploy, `smoke-site.sh` passed every check, including "the AASA served is this repo's"
 and the new library link.
+
+**Step 7 is a stopgap, not Phase D.** It downloads the day folders to `~/.cache` and counts
+them in Python. That is fine at tens of views a day but won't scale, and it isn't the report
+Phase D plans. Its "people" column leaves out robots that name themselves in their user agent,
+and bursts of five or more pages within five seconds from one user agent. Monitors that
+pretend to be browsers and call slowly still get through, which is most of the landing page's
+steady 20 to 45 views a day. `/t/`, `/s/`, Reddit referrals and library clicks are the columns
+to watch. Whether Phase D's log counting comes before Phase C is still the user's call.
 
 **The learning material was refreshed for Phase B's close** on `1-phase-b-close`, 2026-11-29.
 The app's side of the links is taught by `harpguru`'s own tutor, in its `docs/learning/`.

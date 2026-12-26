@@ -71,5 +71,5 @@ signed in, through `CDK_DEFAULT_ACCOUNT`, which the CLI fills in from the SSO lo
 | `lib/partners.ts`           | the origins allowed to frame the widget's embeds                                                                                                |
 | `lib/functions/`            | CloudFront Function code, inlined into templates: the `www` redirect and the widget's paths                                                     |
 | `site/`                     | the files harpguru.com serves: the landing page and the two `.well-known` files                                                                 |
-| `scripts/`                  | helpers for `deploy.local.json` values; `smoke-site.sh`, `smoke-pages.sh`, `smoke-deploy-role.sh` and `smoke-request-logs.sh` check what's live |
+| `scripts/`                  | helpers for `deploy.local.json` values; `smoke-site.sh`, `smoke-pages.sh`, `smoke-deploy-role.sh` and `smoke-request-logs.sh` check what's live; `traffic.py` counts page views from the request logs |
 | `test/`                     | one test file per module or stack, and `app.ts`, which gives tests `cdk.json`'s flags                                                           |
